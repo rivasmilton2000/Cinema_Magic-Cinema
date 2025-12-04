@@ -1,0 +1,86 @@
+<?php include("../conexion/conexion.php"); ?>
+<?php include("layout/header.php"); ?>
+
+<?php 
+
+if (isset($_GET['pelicula'])) {
+   	
+   	include("../model/model_pelicula_consulta.php");
+
+foreach($datos as $items){ ?>
+
+	    <div id="imagen_bg" class="parallax-container">
+	    	<div class="texto center">
+	    		<h3 class="white-text truncate"><?=$items['nombre']?></h3>
+	    		<br>
+	    		<p class="white-text"><?= "<b>Duration of the movie: </b>" .$items['duracion']?> minutes</p>
+    			<p class="white-text"><?= "<b>Gender: </b>" .$items['genero']; ?></p>
+          		<h5 class="white-text">Trailer</h5>
+      			<iframe width="350" height="230" src="https://www.youtube.com/embed/<?= $items['trailer']?>" frameborder="0" allowfullscreen></iframe>
+    			<br>
+	    	</div>
+	    	<div class="parallax"><img src="../img/imagen_bg/<?=$items['imagen_bg']?>" alt=""></div>
+	    </div>
+	    
+        <div class="row" style="padding: 10px;">
+        <div class="col s12 l8">
+        <h4 class="white-text">Synopsis</h4>
+		<p class="white-text"><?= $items['descripcion']; ?></p>
+      	<br>
+      	<div class="video-container">
+      	<iframe width="853" height="480" src="https://www.youtube.com/embed/<?= $items['trailer'] ?>" frameborder="0" allowfullscreen></iframe>
+      	</div>
+      	<br>
+      	<h5 class="white-text">Comments</h5>
+		<hr>
+
+    <br>
+    <a class="blue-text center" href="iniciar_sesion.php">Log In for comment here!</a>
+
+    <?php
+      if (isset($_GET['pelicula'])) {
+
+      include("../model/model_agregar_comentario.php");
+
+      echo "<div class='grey lighten-5'>";
+      
+      foreach($datos as $items2){ ?>
+    
+      <ul class="collection">
+        <li class="collection-item avatar">
+          <img src="../img/inicio/desconocido.jpg" alt="" class="circle">
+          <span class="title blue-text"><?=$items2['nombre'];?> - <i class="black-text" style="font-size: 13px;">Since public: <?=$items2['fecha'];?></i></span>
+          <p>- <?=$items2['comentario'];?></p>
+        </li>
+      </ul>
+     
+      <?php } echo "</div>"; } else{echo "<h2 class='white-text'>No comments</h2>";}?>
+        
+  <br>
+  </div>
+  
+  <br>
+
+    <div class="col s12 l4 center">
+
+<a type='button' class="btn blue  darken-4" value='Back' onClick='history.go(-1);'>Back</a>
+<br>
+<br>
+<img width="250" class="responsive-img" src="../img/peliculas/<?=$items['imagen']?>" alt="">
+<br>
+</div>
+</div>
+
+<?php } }else{ ?>
+	<br>
+  <h1 class="white-text">Nothing here!</h1>
+<?php } ?>
+
+<script type="text/javascript">
+//parallax
+$(document).ready(function(){
+    $('.parallax').parallax();
+  });
+</script>
+
+<?php include("layout/footer.php"); ?>
